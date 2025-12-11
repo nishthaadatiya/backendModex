@@ -8,17 +8,29 @@ class Database {
 
   async connect() {
     try {
-      if (this.connection) {
-        return this.connection;
+      // In serverless environments, reuse existing connections
+      if (mongoose.connection.readyState === 1) {
+        return mongoose.connection;
+      }
+
+      if (mongoose.connection.readyState === 2) {
+        // Connection is connecting, wait for it
+        return new Promise((resolve, reject) => {
+          mongoose.connection.once('connected', () => resolve(mongoose.connection));
+          mongoose.connection.once('error', reject);
+        });
       }
 
       const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/ticket_booking';
       
       const options = {
-        maxPoolSize: 10,
+        maxPoolSize: 5, // Reduced for serverless
         serverSelectionTimeoutMS: 5000,
         socketTimeoutMS: 45000,
-        bufferCommands: false
+        bufferCommands: false,
+        bufferMaxEntries: 0, // Disable mongoose buffering
+        useNewUrlParser: true,
+        useUnifiedTopology: true
       };
 
       this.connection = await mongoose.connect(mongoUri, options);
@@ -32,10 +44,6 @@ class Database {
 
       mongoose.connection.on('disconnected', () => {
         logger.warn('MongoDB disconnected');
-      });
-
-      mongoose.connection.on('reconnected', () => {
-        logger.info('MongoDB reconnected');
       });
 
       return this.connection;

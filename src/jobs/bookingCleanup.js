@@ -4,7 +4,13 @@ const logger = require('../utils/logger');
 
 class BookingCleanupJob {
   static start() {
-    // Run every minute to check for expired bookings
+    // In serverless environments, don't start cron jobs
+    if (process.env.VERCEL || process.env.NODE_ENV === 'production') {
+      logger.info('Serverless environment detected - cron jobs handled externally');
+      return;
+    }
+    
+    // Run every minute to check for expired bookings (local development only)
     const cleanupInterval = process.env.CLEANUP_INTERVAL_MINUTES || 1;
     const cronExpression = `*/${cleanupInterval} * * * *`;
     
@@ -30,19 +36,23 @@ class BookingCleanupJob {
     logger.info('Booking cleanup job scheduled successfully');
   }
   
-  static async runOnce() {
+  static async runCleanup() {
     try {
-      logger.info('Running one-time booking cleanup...');
+      logger.info('Running booking cleanup...');
       
       const result = await Booking.processExpiredBookings();
       
-      logger.info(`One-time cleanup completed: ${result.processed} expired bookings processed`);
+      logger.info(`Cleanup completed: ${result.processed} expired bookings processed`);
       return result;
       
     } catch (error) {
-      logger.error('One-time booking cleanup failed:', error);
+      logger.error('Booking cleanup failed:', error);
       throw error;
     }
+  }
+  
+  static async runOnce() {
+    return this.runCleanup();
   }
 }
 

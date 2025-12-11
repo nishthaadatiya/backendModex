@@ -8,7 +8,8 @@
     "dev": "nodemon src/server.js",
     "test": "jest",
     "seed": "node src/database/seed.js",
-    "build": "echo 'Backend build complete'"
+    "build": "echo 'Backend build complete'",
+    "vercel-build": "echo 'Vercel build complete - no build step needed for serverless functions'"
   },
   "dependencies": {
     "express": "^4.18.2",
