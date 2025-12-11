@@ -1,0 +1,262 @@
+# ===================================
+# Node.js Backend - Ticket Booking System
+# ===================================
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Package manager lock files (keep one, ignore others)
+# package-lock.json  # Uncomment if using yarn or pnpm
+# yarn.lock          # Uncomment if using npm or pnpm
+# pnpm-lock.yaml     # Uncomment if using npm or yarn
+
+# Environment variables (CRITICAL - Never commit these!)
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.staging
+
+# Application logs
+logs/
+*.log
+combined.log
+error.log
+access.log
+debug.log
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+.nyc_output/
+
+# Test results
+test-results/
+junit.xml
+
+# Build outputs
+dist/
+build/
+out/
+
+# Cache directories
+.npm/
+.yarn/cache/
+.pnp/
+.pnp.js
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# Serverless directories
+.serverless/
+.serverless_nextjs/
+
+# FuseBox cache
+.fusebox/
+
+# DynamoDB Local files
+.dynamodb/
+
+# TernJS port file
+.tern-port
+
+# Stores VSCode versions used for testing VSCode extensions
+.vscode-test/
+
+# ===================================
+# Database & Storage
+# ===================================
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Database dumps
+*.sql.gz
+*.dump
+backup/
+backups/
+
+# Redis dumps
+dump.rdb
+
+# ===================================
+# Security & Certificates
+# ===================================
+
+# SSL certificates
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+
+# JWT secrets (if stored in files)
+jwt-secret.txt
+private-key.pem
+public-key.pem
+
+# ===================================
+# Cloud & Deployment
+# ===================================
+
+# AWS
+.aws/
+aws-exports.js
+
+# Google Cloud
+.gcloud/
+gcloud-service-key.json
+
+# Heroku
+.heroku/
+
+# Vercel
+.vercel/
+
+# Netlify
+.netlify/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+.docker/
+
+# Kubernetes
+*.kubeconfig
+
+# ===================================
+# Development Tools
+# ===================================
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Editor backups
+*~
+*.bak
+*.tmp
+*.temp
+
+# ===================================
+# OS Generated Files
+# ===================================
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ===================================
+# Application Specific
+# ===================================
+
+# Uploaded files (if storing locally)
+uploads/
+public/uploads/
+static/uploads/
+
+# Generated documentation
+docs/generated/
+api-docs/
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# Session files
+sessions/
+
+# Email templates (if generated)
+email-templates/compiled/
+
+# ===================================
+# Monitoring & Analytics
+# ===================================
+
+# New Relic
+newrelic_agent.log
+
+# Application performance monitoring
+apm-*
+
+# ===================================
+# Backup Files
+# ===================================
+
+# Backup files
+*.backup
+*.bak
+*.old
+*.orig
+
+# ===================================
+# Custom Project Files
+# ===================================
+
+# Add any project-specific files here
+# Example:
+# config/local.js
+# scripts/deploy-secrets.sh

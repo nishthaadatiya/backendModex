@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: ticket-booking-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_HOST
+        fromDatabase:
+          name: ticket-booking-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ticket-booking-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ticket-booking-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: ticket-booking-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ticket-booking-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BOOKING_EXPIRY_MINUTES
+        value: 2
+      - key: CLEANUP_INTERVAL_MINUTES
+        value: 1
+
+databases:
+  - name: ticket-booking-db
+    databaseName: ticket_booking
+    user: ticket_booking_user
